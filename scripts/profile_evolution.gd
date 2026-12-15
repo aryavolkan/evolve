@@ -31,7 +31,7 @@ func _init() -> void:
     var speciation_start = Time.get_ticks_usec()
     for i in 5:
         neat_evo._apply_mo_fitness()
-        var spec_result = preload("res://evolve-core/ai/neat/neat_species.gd").speciate(
+        var _spec_result = preload("res://evolve-core/ai/neat/neat_species.gd").speciate(
             neat_evo.population,
             neat_evo.species_list,
             neat_config,
@@ -49,7 +49,7 @@ func _init() -> void:
     # GDScript version
     var nsga2_gd_start = Time.get_ticks_usec()
     for i in 10:
-        var fronts = preload("res://evolve-core/genetic/nsga2.gd").non_dominated_sort(objectives)
+        var _fronts = preload("res://evolve-core/genetic/nsga2.gd").non_dominated_sort(objectives)
     var nsga2_gd_time = (Time.get_ticks_usec() - nsga2_gd_start) / 1000000.0
     print("NSGA2 GDScript (10 iterations): %.3fs" % nsga2_gd_time)
 
@@ -59,7 +59,7 @@ func _init() -> void:
         if rust_nsga2:
             var nsga2_rust_start = Time.get_ticks_usec()
             for i in 10:
-                var fronts = rust_nsga2.non_dominated_sort(objectives)
+                var _fronts = rust_nsga2.non_dominated_sort(objectives)
             var nsga2_rust_time = (Time.get_ticks_usec() - nsga2_rust_start) / 1000000.0
             var speedup = nsga2_gd_time / nsga2_rust_time
             print("NSGA2 Rust (10 iterations): %.3fs (%.1fx speedup)" % [nsga2_rust_time, speedup])
@@ -80,7 +80,7 @@ func _init() -> void:
     # GDScript forward pass
     var gd_forward_start = Time.get_ticks_usec()
     for i in 10000:
-        var out = gdscript_nn.forward(inputs)
+        var _out = gdscript_nn.forward(inputs)
     var gd_forward_time = (Time.get_ticks_usec() - gd_forward_start) / 1000000.0
     print("GDScript NN forward (10k passes): %.3fs" % gd_forward_time)
 
@@ -88,7 +88,7 @@ func _init() -> void:
     if rust_nn:
         var rust_forward_start = Time.get_ticks_usec()
         for i in 10000:
-            var out = rust_nn.forward(inputs)
+            var _out = rust_nn.forward(inputs)
         var rust_forward_time = (Time.get_ticks_usec() - rust_forward_start) / 1000000.0
         print("Rust NN forward (10k passes): %.3fs (%.1fx speedup)" % [rust_forward_time, gd_forward_time / rust_forward_time])
 
@@ -111,14 +111,14 @@ func _init() -> void:
     # Crossover
     var crossover_start = Time.get_ticks_usec()
     for i in 1000:
-        var child = NeatGenome.crossover(genome_a, genome_b)
+        var _child = NeatGenome.crossover(genome_a, genome_b)
     var crossover_time = (Time.get_ticks_usec() - crossover_start) / 1000000.0
     print("NEAT crossover (1k operations): %.3fs" % crossover_time)
 
     # Distance calculation
     var distance_start = Time.get_ticks_usec()
     for i in 10000:
-        var dist = genome_a.distance(genome_b, neat_config)
+        var _dist = genome_a.distance(genome_b, neat_config)
     var distance_time = (Time.get_ticks_usec() - distance_start) / 1000000.0
     print("NEAT distance (10k calculations): %.3fs" % distance_time)
 

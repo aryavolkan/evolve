@@ -1,3 +1,6 @@
+// GodotClass expansion reports the required Base<T> fields as redundant initializers.
+#![allow(clippy::redundant_field_names)]
+
 use godot::prelude::*;
 
 mod genetic_ops;

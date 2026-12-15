@@ -113,7 +113,6 @@ func _draw_score_bar(cx: float, y: float) -> void:
     var total_score: float = maxf(stats.get("score", 1.0), 1.0)
     var kill_score: float = stats.get("score_from_kills", 0.0)
     var powerup_score: float = stats.get("score_from_powerups", 0.0)
-    var survival_score: float = maxf(total_score - kill_score - powerup_score, 0.0)
 
     var bar_w: float = 320.0
     var bar_h: float = 18.0

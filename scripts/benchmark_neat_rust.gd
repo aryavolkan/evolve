@@ -36,7 +36,7 @@ func _init() -> void:
     # GDScript version
     var gd_start = Time.get_ticks_usec()
     for i in iterations:
-        var result = preload("res://evolve-core/ai/neat/neat_species.gd").speciate(
+        var _result = preload("res://evolve-core/ai/neat/neat_species.gd").speciate(
             population, species_list, config, 1000
         )
     var gd_time = (Time.get_ticks_usec() - gd_start) / 1000000.0
@@ -49,7 +49,7 @@ func _init() -> void:
     if integration._rust_species:
         var rust_start = Time.get_ticks_usec()
         for i in iterations:
-            var result = integration.speciate(population, species_list, config, 1000)
+            var _result = integration.speciate(population, species_list, config, 1000)
         var rust_time = (Time.get_ticks_usec() - rust_start) / 1000000.0
         print("Rust:     %.3fs for %d iterations (%.3fs per iteration)" % [rust_time, iterations, rust_time / iterations])
         print("Speedup:  %.1fx" % (gd_time / rust_time))
@@ -70,7 +70,7 @@ func _init() -> void:
         # GDScript
         var gd_dist_start = Time.get_ticks_usec()
         for i in iterations:
-            var dist = genome_a.distance(genome_b, config)
+            var _dist = genome_a.distance(genome_b, config)
         var gd_dist_time = (Time.get_ticks_usec() - gd_dist_start) / 1000000.0
         print("GDScript: %.3fs for %d calculations" % [gd_dist_time, iterations])
 
@@ -78,7 +78,7 @@ func _init() -> void:
         if integration._rust_genome:
             var rust_dist_start = Time.get_ticks_usec()
             for i in iterations:
-                var dist = integration.genome_distance(genome_a, genome_b, config)
+                var _dist = integration.genome_distance(genome_a, genome_b, config)
             var rust_dist_time = (Time.get_ticks_usec() - rust_dist_start) / 1000000.0
             print("Rust:     %.3fs for %d calculations" % [rust_dist_time, iterations])
             print("Speedup:  %.1fx" % (gd_dist_time / rust_dist_time))
@@ -99,7 +99,7 @@ func _init() -> void:
         # GDScript
         var gd_cross_start = Time.get_ticks_usec()
         for i in iterations:
-            var child = preload("res://evolve-core/ai/neat/neat_genome.gd").crossover(parent_a, parent_b)
+            var _child = preload("res://evolve-core/ai/neat/neat_genome.gd").crossover(parent_a, parent_b)
         var gd_cross_time = (Time.get_ticks_usec() - gd_cross_start) / 1000000.0
         print("GDScript: %.3fs for %d crossovers" % [gd_cross_time, iterations])
 
@@ -107,7 +107,7 @@ func _init() -> void:
         if integration._rust_genome:
             var rust_cross_start = Time.get_ticks_usec()
             for i in iterations:
-                var child = integration.crossover(parent_a, parent_b)
+                var _child = integration.crossover(parent_a, parent_b)
             var rust_cross_time = (Time.get_ticks_usec() - rust_cross_start) / 1000000.0
             print("Rust:     %.3fs for %d crossovers" % [rust_cross_time, iterations])
             print("Speedup:  %.1fx" % (gd_cross_time / rust_cross_time))
