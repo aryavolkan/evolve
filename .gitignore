@@ -27,8 +27,16 @@ worker*.log
 
 # Python artifacts
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
 
 # Backup files
 *_backup_*
