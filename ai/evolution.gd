@@ -333,9 +333,6 @@ func _evolve_nsga2() -> void:
     # Precompute rank map for O(1) rank lookup in tournament selection
     var rank_map := NSGA2.build_rank_map(fronts, population_size)
 
-    # NSGA-II selection: fill new population front by front
-    var selected_indices := NSGA2.select(objective_scores, population_size)
-
     # Create new population using selected individuals as parents
     var new_population: Array = []
     var new_lineage_ids: PackedInt32Array

@@ -119,9 +119,6 @@ func _compute_layout() -> void:
             hidden.append(node_id)
             _node_types[node_id] = 1
 
-    # Assign x positions by layer
-    var num_layers: int = 2 + (1 if hidden.size() > 0 else 0)
-
     # If there are hidden nodes, try to assign depth based on connectivity
     var node_depths: Dictionary = {}  # node_id → 0.0 to 1.0
     for id in inputs:

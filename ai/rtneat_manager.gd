@@ -464,7 +464,6 @@ func _curse_agent(pos: Vector2) -> void:
     # Red flash via sprite modulate + timer reset
     if is_instance_valid(agents[idx]) and agents[idx].has_node("Sprite2D"):
         var sprite = agents[idx].get_node("Sprite2D")
-        var original_color: Color = sprite.modulate
         sprite.modulate = Color(1.0, 0.2, 0.2, 1.0)
         agents[idx].get_tree().create_timer(0.5).timeout.connect(
             func():
